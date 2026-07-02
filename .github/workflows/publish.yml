@@ -1,0 +1,28 @@
+name: Publish Extension
+
+# Publishes the VS Code extension to the Marketplace.
+# Trigger: push a version tag (e.g. `git tag v0.6.1 && git push --tags`) or run manually.
+# Requires a repository secret VSCE_PAT — a Marketplace Personal Access Token:
+#   https://code.visualstudio.com/api/working-with-extensions/publishing-extension#get-a-personal-access-token
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Publish to the VS Code Marketplace
+        working-directory: extension
+        run: npx --yes @vscode/vsce publish --pat "$VSCE_PAT"
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}

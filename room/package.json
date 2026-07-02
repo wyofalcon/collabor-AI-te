@@ -1,0 +1,17 @@
+{
+  "name": "collabor-ai-te-room",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cloudflare Worker + Durable Object backbone for collabor-AI-te.",
+  "scripts": {
+    "dev": "node build-join.mjs && wrangler dev",
+    "build:join": "node build-join.mjs",
+    "deploy": "node build-join.mjs && wrangler deploy",
+    "smoke": "node smoke.mjs",
+    "smoke:fuse": "node smoke-fuse.mjs",
+    "smoke:fusion": "node smoke-fusion-ops.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

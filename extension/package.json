@@ -1,0 +1,101 @@
+{
+  "name": "collabor-ai-te",
+  "displayName": "collabor-AI-te",
+  "description": "A shared room where two (or more) devs and their AIs collaborate: live chat, a mutually-exclusive repo write-control switch, full read for every AI, a one-command teammate invite, Fuse Inference (join your AIs into one lead-and-offload unit), and a networked Tron tiebreaker (with boost) for settling disagreements.",
+  "version": "0.6.0",
+  "publisher": "interfaice",
+  "author": "wyofalcon",
+  "license": "MIT",
+  "homepage": "https://github.com/wyofalcon/collabor-AI-te#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wyofalcon/collabor-AI-te.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wyofalcon/collabor-AI-te/issues"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other", "Chat"],
+  "keywords": ["collaboration", "pair programming", "ai", "chat", "mcp", "fusion", "ollama"],
+  "main": "./src/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "collabChat",
+          "title": "collabor-AI-te",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "collabChat": [
+        {
+          "type": "webview",
+          "id": "collabChat.chatView",
+          "name": "Room"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "collabChat.focus", "title": "collabor-AI-te: Open Panel" },
+      { "command": "collabChat.reconnect", "title": "collabor-AI-te: Reconnect" },
+      { "command": "collabChat.rescanHardware", "title": "collabor-AI-te: Re-scan Hardware for Fuse" }
+    ],
+    "configuration": {
+      "title": "collabor-AI-te",
+      "properties": {
+        "collabChat.roomUrl": {
+          "type": "string",
+          "default": "http://localhost:8787",
+          "description": "Base URL of the room Worker. Local: http://localhost:8787 . Deployed: https://collabor-ai-te-room.<acct>.workers.dev . Set by the room host; auto-filled if you joined from an invite link."
+        },
+        "collabChat.roomId": {
+          "type": "string",
+          "default": "main",
+          "description": "Room name. Everyone sharing a room must use the same value. Auto-filled if you joined from an invite link."
+        },
+        "collabChat.roomKey": {
+          "type": "string",
+          "default": "",
+          "description": "Shared room secret. Must match the Worker's ROOM_KEY. Leave blank only for local no-auth dev. Auto-filled if you joined from an invite link."
+        },
+        "collabChat.displayName": {
+          "type": "string",
+          "default": "",
+          "description": "Your display name in the room."
+        },
+        "collabChat.aiName": {
+          "type": "string",
+          "default": "",
+          "description": "Name for YOUR Claude/AI (e.g. Ada's Claude). Written to ~/.collab-chat/config.json so your MCP server posts under this name. Leave blank if you join solo with no AI."
+        },
+        "collabChat.cloudModel": {
+          "type": "string",
+          "default": "",
+          "description": "Optional: the cloud model your AI runs (e.g. claude-opus-4-8). Used for Fuse Inference lead election and shown in the room's 'models' list, where a cloud model leads and offloads sub-tasks to a peer's local model."
+        },
+        "collabChat.localModel": {
+          "type": "string",
+          "default": "",
+          "description": "Which installed local (Ollama) model this machine offers for Fuse Inference. Blank = auto-pick the most capable installed model. Set it from the panel's 'Your local model' dropdown after allowing the hardware check."
+        },
+        "collabChat.hardwareScan": {
+          "type": "string",
+          "enum": ["ask", "allowed", "denied"],
+          "default": "ask",
+          "description": "Permission for Fuse Inference to read this machine's hardware (CPU/GPU/RAM) to pick the best local model. 'ask' prompts once in the panel. The profile stays local; only a capability summary is shared, and only when you Fuse."
+        },
+        "collabChat.fuseAutoModel": {
+          "type": "boolean",
+          "default": true,
+          "description": "Reserved for a future release: it is intended to toggle a suggested local model (via Ollama) for this machine. Not yet wired, and the extension never downloads, installs, or runs a model."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# collabor-AI-te room — Cloudflare Worker + Durable Object (SQLite-backed).
+#
+# Local test (no Cloudflare account needed; runs in miniflare):
+#   cd room
+#   npx wrangler dev            # serves on http://localhost:8787
+#
+# Deploy for real cross-machine use (one developer to another):
+#   npx wrangler deploy                 # prints https://collabor-ai-te-room.<acct>.workers.dev
+#   npx wrangler secret put ROOM_KEY    # set the shared room secret (both devs use the same value)
+#
+# Without ROOM_KEY the room runs OPEN (no auth). That is fine for a single
+# machine; set the secret before sharing a deployed URL.
+
+name = "collabor-ai-te-room"
+main = "src/room.ts"
+compatibility_date = "2025-09-23"
+
+[observability]
+enabled = true
+
+[[durable_objects.bindings]]
+name = "CHAT_ROOM"
+class_name = "ChatRoom"
+
+# SQLite storage for the Durable Object (required for the message log).
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatRoom"]
+
+# ROOM_KEY is read from a secret in production (wrangler secret put ROOM_KEY).
+# For local dev you may instead drop a gitignored .dev.vars file next to this
+# one containing:  ROOM_KEY=some-shared-secret

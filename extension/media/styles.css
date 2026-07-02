@@ -1,0 +1,252 @@
+:root { color-scheme: light dark; }
+
+body {
+  margin: 0; padding: 0;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--vscode-foreground);
+  display: flex; flex-direction: column;
+  height: 100vh; box-sizing: border-box;
+}
+
+.status {
+  padding: 4px 8px; font-size: 11px; opacity: 0.8;
+  border-bottom: 1px solid var(--vscode-panel-border, transparent);
+  display: flex; align-items: center; gap: 6px;
+}
+#statusText { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#headerToggle {
+  background: transparent; color: var(--vscode-foreground); opacity: 0.55;
+  padding: 0 6px; font-size: 11px; line-height: 1.2;
+}
+#headerToggle:hover { opacity: 1; background: var(--vscode-toolbar-hoverBackground, #ffffff14); }
+.status.ok { color: var(--vscode-testing-iconPassed, #3fb950); }
+.status.warn { color: var(--vscode-editorWarning-foreground, #d29922); }
+
+/* collapse the header chrome (roster, models, banners, invite) for more chat room */
+body.chrome-collapsed #chrome { display: none; }
+
+/* ---- settings drawer ---- */
+.cfg {
+  padding: 6px 8px; font-size: 12px;
+  border-bottom: 1px solid var(--vscode-panel-border, transparent);
+}
+.cfg summary { cursor: pointer; opacity: 0.85; user-select: none; }
+.cfg label { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; font-size: 11px; opacity: 0.9; }
+.cfg input, .cfg select {
+  background: var(--vscode-input-background); color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, var(--vscode-panel-border, #4444));
+  padding: 4px 6px; border-radius: 3px; font-size: 12px;
+}
+.cfg select { cursor: pointer; }
+.cfg .hint { margin-top: 6px; opacity: 0.6; font-size: 10.5px; line-height: 1.4; }
+.cfg .cfg-sub { margin: 10px 0 2px; opacity: 0.5; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+
+button {
+  background: var(--vscode-button-background); color: var(--vscode-button-foreground);
+  border: none; padding: 5px 12px; border-radius: 3px; cursor: pointer; font-size: 12px;
+}
+button:hover { background: var(--vscode-button-hoverBackground); }
+button:disabled { opacity: 0.65; cursor: default; }
+
+/* ---- bar: roster + control switches + tron ---- */
+#bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 6px 8px; border-bottom: 1px solid var(--vscode-panel-border, transparent);
+}
+#roster { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip {
+  font-size: 10.5px; padding: 2px 8px; border-radius: 10px;
+  background: var(--vscode-badge-background); color: var(--vscode-badge-foreground);
+}
+.chip.ai { background: var(--vscode-charts-purple, #8957e5); color: #fff; }
+
+#controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; transition: background .2s; border-radius: 6px; padding: 1px 2px; }
+#controls.flash { background: var(--vscode-charts-green, #3fb95044); }
+.ctl-label { font-size: 10px; opacity: 0.6; text-transform: uppercase; letter-spacing: .04em; }
+.ctl-none { font-size: 11px; opacity: 0.5; }
+.switch {
+  font-size: 10.5px; padding: 2px 8px; border-radius: 10px;
+  background: transparent; color: var(--vscode-foreground);
+  border: 1px solid var(--vscode-panel-border, #5556);
+}
+.switch.on {
+  background: var(--vscode-charts-green, #3fb950); color: #04210d;
+  border-color: var(--vscode-charts-green, #3fb950); font-weight: 600;
+}
+.switch.me:not(:disabled) { border-color: var(--vscode-focusBorder, #3794ff); }
+.switch:disabled { opacity: 0.8; }
+
+/* control dock: repo write-control sits right above the composer, centered, and
+   the held (green) switch spans about half the panel width */
+#controlDock {
+  display: flex; justify-content: center;
+  padding: 6px 8px 2px;
+  border-top: 1px solid var(--vscode-panel-border, transparent);
+}
+#controlDock #controls { width: 100%; justify-content: center; }
+#controlDock .switch { text-align: center; }
+#controlDock .switch.on { min-width: 50%; }
+
+#inviteBtn { margin-left: auto; font-size: 11px; padding: 3px 10px; }
+
+/* ---- models in the room (who is running what) ---- */
+#models {
+  padding: 5px 8px; border-bottom: 1px solid var(--vscode-panel-border, transparent);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.models-head { font-size: 9.5px; text-transform: uppercase; letter-spacing: .06em; opacity: 0.5; margin-bottom: 1px; }
+.model-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11px; }
+.model-who { opacity: 0.85; white-space: nowrap; }
+.model-what { opacity: 0.7; font-family: var(--vscode-editor-font-family, monospace); font-size: 10.5px; text-align: right; }
+
+.hidden { display: none !important; }
+
+#invite {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--vscode-panel-border, transparent);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.invite-top { display: flex; align-items: flex-start; gap: 6px; }
+.invite-top #inviteHint { flex: 1; }
+#inviteClose {
+  background: transparent; color: var(--vscode-foreground); opacity: 0.6;
+  padding: 0 6px; font-size: 12px; line-height: 1.4;
+}
+#inviteClose:hover { opacity: 1; background: var(--vscode-toolbar-hoverBackground, #ffffff14); }
+#inviteHint { font-size: 11px; opacity: 0.85; line-height: 1.4; }
+#inviteOs { display: flex; gap: 4px; }
+.os-tab {
+  font-size: 10.5px; padding: 2px 10px; border-radius: 10px;
+  background: transparent; color: var(--vscode-foreground);
+  border: 1px solid var(--vscode-panel-border, #5556); opacity: 0.75;
+}
+.os-tab.active {
+  background: var(--vscode-button-background); color: var(--vscode-button-foreground);
+  border-color: transparent; opacity: 1; font-weight: 600;
+}
+#inviteCmd {
+  width: 100%; box-sizing: border-box; resize: vertical;
+  background: var(--vscode-textCodeBlock-background, #00000030);
+  color: var(--vscode-foreground);
+  border: 1px solid var(--vscode-input-border, var(--vscode-panel-border, #4444));
+  border-radius: 3px; padding: 5px 6px;
+  font-family: var(--vscode-editor-font-family, monospace); font-size: 11px;
+}
+.invite-note { font-size: 10px; opacity: 0.6; line-height: 1.4; }
+
+/* ---- stage: log + game overlay ---- */
+/* a defined top border + a "messages" label make the start of the chat log
+   unmistakable, so header chrome above never blends into the conversation */
+#stage {
+  position: relative; flex: 1; overflow: hidden;
+  display: flex; flex-direction: column;
+  border-top: 2px solid var(--vscode-panel-border, #6b6b6b);
+}
+#logHeader {
+  flex: 0 0 auto;
+  padding: 3px 8px; font-size: 9px; text-transform: uppercase; letter-spacing: .09em;
+  opacity: 0.5; border-bottom: 1px solid var(--vscode-panel-border, transparent);
+  background: var(--vscode-editor-inactiveSelectionBackground, #ffffff0a);
+}
+.log {
+  flex: 1; overflow-y: auto; padding: 4px 8px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+
+.msg {
+  padding: 5px 8px; border-radius: 6px; max-width: 92%;
+  background: var(--vscode-editor-inactiveSelectionBackground, #ffffff10);
+}
+.msg.mine { align-self: flex-end; background: var(--vscode-editor-selectionBackground, #2d6cdf40); }
+.msg.ai { border-left: 2px solid var(--vscode-charts-purple, #8957e5); }
+.msg.system { align-self: center; background: transparent; font-size: 11px; opacity: 0.8; text-align: center; }
+.msg .head { font-size: 10px; opacity: 0.65; margin-bottom: 2px; }
+.msg .body { white-space: pre-wrap; word-break: break-word; line-height: 1.4; }
+.sys { text-align: center; font-size: 10px; opacity: 0.45; font-style: italic; }
+
+/* game overlay sits over the log */
+#game {
+  position: absolute; inset: 0; z-index: 5;
+  background: rgba(8, 11, 18, 0.96);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 10px; box-sizing: border-box;
+}
+#game.hidden { display: none; }
+#gameCanvas {
+  max-width: 100%; max-height: 70%;
+  border: 1px solid var(--vscode-panel-border, #333); border-radius: 4px;
+  image-rendering: pixelated; background: #0a0e14;
+}
+#gameInfo { font-size: 12px; opacity: 0.92; text-align: center; }
+#gameButtons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: center; font-size: 11px; }
+.g-wait { font-size: 11px; opacity: 0.7; }
+.g-btn { font-size: 11px; padding: 4px 10px; }
+.g-btn.g-accept { background: var(--vscode-charts-green, #2ea043); color: #fff; }
+
+/* ---- composer (expandable) — the enlarge + send buttons float INSIDE the text
+       box (bottom-right) so the textarea keeps the full panel width and no row
+       of buttons eats the space directly below it ---- */
+.composer { position: relative; padding: 6px 8px; border-top: 1px solid var(--vscode-panel-border, transparent); }
+.composer textarea {
+  display: block; width: 100%; box-sizing: border-box;
+  resize: vertical; min-height: 52px; max-height: 60vh;
+  background: var(--vscode-input-background); color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, var(--vscode-panel-border, #4444));
+  border-radius: 3px; font-family: inherit; font-size: 12px;
+  /* bottom gutter reserves room for the floating buttons so text never hides */
+  padding: 6px 8px 32px 8px;
+}
+.composer-actions {
+  position: absolute; right: 16px; bottom: 13px;
+  display: flex; align-items: center; gap: 6px;
+}
+/* ghost icon buttons (Tron + enlarge) — icon only, ~half the Send button width */
+#tronBtn, #expand {
+  padding: 3px 6px; font-size: 13px; line-height: 1;
+  background: transparent; color: var(--vscode-foreground); opacity: 0.6;
+}
+#tronBtn:hover, #expand:hover { opacity: 1; background: var(--vscode-toolbar-hoverBackground, #ffffff14); }
+#send { padding: 3px 12px; font-size: 12px; }
+body.composer-big .composer textarea { min-height: 35vh; }
+
+/* ---- Fuse Inference ---- */
+/* the Fuse button sits in the floating composer actions, just left of Send */
+#fuseBtn {
+  padding: 3px 10px; font-size: 11px; line-height: 1;
+  background: var(--vscode-charts-purple, #8957e5); color: #fff;
+}
+#fuseBtn:hover { filter: brightness(1.12); }
+#fuseBtn.fused { background: var(--vscode-charts-green, #2ea043); }
+
+#hwPrompt, #fuseBanner {
+  padding: 6px 8px; font-size: 11px; line-height: 1.4;
+  border-bottom: 1px solid var(--vscode-panel-border, transparent);
+}
+#hwPrompt .hw-text { opacity: 0.85; margin-bottom: 6px; }
+#hwPrompt .hw-actions { display: flex; gap: 6px; }
+#hwPrompt .hw-actions button { font-size: 11px; padding: 3px 10px; }
+#fuseBanner {
+  background: rgba(137, 87, 229, 0.14);
+  border-left: 3px solid var(--vscode-charts-purple, #8957e5);
+  font-weight: 600;
+}
+
+/* centered consent modal ("Your Collaborator wants to Fuse Inference!") */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 11, 18, 0.6); padding: 16px; box-sizing: border-box;
+}
+.modal-overlay.hidden { display: none !important; }
+.modal-card {
+  max-width: 300px; width: 100%;
+  background: var(--vscode-editorWidget-background, #1e1e1e);
+  border: 1px solid var(--vscode-focusBorder, #3794ff);
+  border-radius: 8px; padding: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.modal-text { font-size: 12px; line-height: 1.5; white-space: pre-wrap; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.modal-actions button { font-size: 12px; padding: 5px 12px; }

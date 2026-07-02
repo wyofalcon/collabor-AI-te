@@ -1,0 +1,16 @@
+{
+  "name": "collabor-ai-te-mcp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MCP server that lets an AI join the Collab Chat room.",
+  "type": "module",
+  "bin": {
+    "collabor-ai-te-mcp": "src/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
